@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="innerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.8" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)" />
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none" />
+  <!-- Bridge node Left -->
+  <circle cx="22" cy="32" r="6" fill="url(#innerGrad)" />
+  <!-- Bridge node Right -->
+  <circle cx="42" cy="32" r="6" fill="url(#innerGrad)" />
+  <!-- Top transfer arc with arrow -->
+  <path d="M23 27C27 21 37 21 41 27" stroke="url(#innerGrad)" stroke-width="3" stroke-linecap="round" fill="none" />
+  <path d="M38 21.5L42 27.5L35 28.5" fill="url(#innerGrad)" />
+  <!-- Bottom transfer arc with arrow -->
+  <path d="M41 37C37 43 27 43 23 37" stroke="url(#innerGrad)" stroke-width="3" stroke-linecap="round" fill="none" />
+  <path d="M26 42.5L22 36.5L29 35.5" fill="url(#innerGrad)" />
+</svg>

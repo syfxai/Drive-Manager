@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Light Mode: Warm Studio Mist Canvas (#f0f2f5) */
+html:not(.dark) body {
+  background-color: #f0f2f5;
+  color: #111827;
+}
+
+/* Dark Mode: Titanium Obsidian (#0c0d10) */
+html.dark body {
+  background-color: #0c0d10;
+  color: #f3f4f6;
+}
+
+/* Elevated Tactile Studio Cards */
+.studio-card-light {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.studio-card-dark {
+  background: #16171c;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 14px 35px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Smooth Glass Pill */
+.glass-pill {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Multi-color iCloud Segmented Bar utility */
+.icloud-bar-blue { background: #007aff; }
+.icloud-bar-red { background: #ff3b30; }
+.icloud-bar-yellow { background: #ff9500; }
+.icloud-bar-green { background: #34c759; }
+.icloud-bar-purple { background: #af52de; }
+.icloud-bar-gray { background: #e5e5ea; }
+
+/* Smooth tactile scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.4);
+}
+
+/* Hide scrollbars for chips and tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
