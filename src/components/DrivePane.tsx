@@ -467,40 +467,46 @@ export const DrivePane: React.FC<DrivePaneProps> = ({
       <div className="p-4 border-b border-black/[0.05] dark:border-white/6 bg-slate-50/60 dark:bg-zinc-950/40">
         <div className="flex items-center justify-between gap-3">
           {/* Account Dropdown & Switcher */}
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+          <div className="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-cyan-400 p-[1px] shrink-0 shadow-sm">
               <div className="w-full h-full rounded-[11px] bg-white dark:bg-zinc-900 flex items-center justify-center text-[11px] font-bold text-indigo-600 dark:text-indigo-300 uppercase">
                 {account.displayName ? account.displayName.charAt(0) : 'G'}
               </div>
             </div>
 
-            <div className="min-w-0 flex-1">
+            {/* Custom Styled Account Select */}
+            <div className="relative min-w-0 max-w-[140px] sm:max-w-[180px] shrink">
               <select
                 id={`select-account-${paneId}`}
                 value={account.id}
                 onChange={(e) => onSelectAccount(e.target.value)}
-                className="text-xs font-bold text-slate-900 dark:text-zinc-100 bg-white dark:bg-zinc-800/90 hover:bg-slate-50 dark:hover:bg-zinc-800 border border-slate-200 dark:border-white/10 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 max-w-[210px] truncate cursor-pointer transition-all shadow-xs"
+                className="w-full text-xs font-bold text-slate-900 dark:text-zinc-100 bg-white dark:bg-zinc-800/90 hover:bg-slate-50 dark:hover:bg-zinc-800 border border-slate-200 dark:border-white/10 rounded-xl pl-2.5 pr-6 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 truncate cursor-pointer transition-all shadow-xs appearance-none"
               >
                 {allAccounts.map((acc) => (
                   <option key={acc.id} value={acc.id}>
-                    {acc.displayName} ({acc.email})
+                    {acc.displayName || acc.email}
                   </option>
                 ))}
               </select>
+              <ChevronDown className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
 
-            <span
+            {/* Storage Quota Badge */}
+            <div
               title={
                 quota.limit > 10 * 1024 * 1024 * 1024 * 1024
                   ? 'Storan gabungan institusi KPTM. Klik "Pecahan Storan" untuk analisis fail anda.'
                   : 'Penggunaan storan Google Drive'
               }
-              className="text-[11px] text-slate-500 dark:text-zinc-400 font-mono shrink-0 cursor-help hidden sm:inline"
+              className="text-[10px] text-slate-500 dark:text-zinc-400 font-mono shrink-0 cursor-help hidden xl:flex items-center gap-1.5 bg-slate-100/80 dark:bg-zinc-800/60 px-2.5 py-1 rounded-xl border border-slate-200/60 dark:border-white/5"
             >
-              {quota.limit > 10 * 1024 * 1024 * 1024 * 1024
-                ? `${formatBytes(quota.usage)} / ${formatBytes(quota.limit)} (Institusi)`
-                : `${formatBytes(quota.usage)} / ${formatBytes(quota.limit)} (${usagePercent}%)`}
-            </span>
+              <HardDrive className="w-3 h-3 text-slate-400 shrink-0" />
+              <span>
+                {quota.limit > 10 * 1024 * 1024 * 1024 * 1024
+                  ? `${formatBytes(quota.usage)} / ${formatBytes(quota.limit)} (Institusi)`
+                  : `${formatBytes(quota.usage)} / ${formatBytes(quota.limit)} (${usagePercent}%)`}
+              </span>
+            </div>
           </div>
 
           {/* Quick Tools Buttons */}
